@@ -30,7 +30,7 @@ func NewProvider() pb.ProviderServer { return &provider{} }
 // NewMeta advertises verb:matching + the plugin's self-contained CUE schema (via
 // sdk.NewMeta → BuildCapabilities), compiled standalone and failing loudly if broken/empty.
 func NewMeta() pb.PluginMetaServer {
-	return sdk.NewMeta("2026.176.2100",
+	return sdk.NewMeta(
 		[]sdk.ProvidedCapability{{Class: "verb", Word: "matching", InputDef: "#MatchingInput", Primary: "matching"}},
 		schemaFS)
 }
